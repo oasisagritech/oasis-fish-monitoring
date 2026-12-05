@@ -20,6 +20,20 @@ For a larger pilot, keep acquisition on a Raspberry Pi and benchmark a trained m
 
 Run `pip install pytest` and then `python -m pytest`. GitHub Actions runs the same tests on Python 3.10 and 3.13 for every pull request.
 
+## Open hardware
+
+The physical design is open source hardware. Everything needed to build, modify and distribute it is in this repository:
+
+- `hardware/camera-mount.scad`: editable OpenSCAD source for the printable camera case, arm and tank-rim clamp (print in PETG, 0.2 mm, 4 walls, 30 % infill).
+- `hardware/BOM.csv`: parts list for the tank kit and the pond kit, with part numbers, specifications, quantities and USD price ranges.
+- Assembly and wiring: the Raspberry Pi camera and a DS18B20 probe with a 4.7 kΩ pull-up, described in [SETUP.md](SETUP.md). The kit page at https://oasisagritech.org/products/fish/ has the same files.
+
+Status: research prototype. The mount has not yet been print-tested on a real tank, and no field study has been run.
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+- Software (`monitor.py`, `evaluate.py`, `record.py`, tests): MIT, see [LICENSE](LICENSE).
+- Hardware design files (`hardware/`): CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P-2.0), see [LICENSE-HARDWARE.txt](LICENSE-HARDWARE.txt).
+- Documentation (this README, SETUP.md, protocols): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
+
+Copyright (c) 2026 Hicham Haddad (Oasis Agritech).
