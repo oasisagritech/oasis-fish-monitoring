@@ -143,7 +143,11 @@ def record_usb_with_slow_camera(delivered_fps, asked_fps=FPS, seconds=SECONDS, s
     try:
         args = types.SimpleNamespace(usb_index=0, width=W, height=H, fps=asked_fps, seconds=seconds)
         with tempfile.TemporaryDirectory() as folder:
-            record.record_usb(Path(folder) / "clip.mp4", args)
+            try:
+                record.record_usb(Path(folder) / "clip.mp4", args)
+            except OSError as refused:                 # the guard added after this study
+                return {"asked_fps": asked_fps, "delivered_fps": delivered_fps, "refused": str(refused),
+                        "frames_written": len(written["frames"])}
             stack = Path(folder) / "clip.npy"
             np.save(stack, np.array(written["frames"]))
             # the MP4 carries the writer's rate, so measure it at that rate
@@ -156,7 +160,8 @@ def record_usb_with_slow_camera(delivered_fps, asked_fps=FPS, seconds=SECONDS, s
             sys.modules.pop("cv2", None)
         else:
             sys.modules["cv2"] = saved_cv2
-    return {"asked_fps": asked_fps, "delivered_fps": delivered_fps, "frames_written": len(written["frames"]),
+    return {"asked_fps": asked_fps, "delivered_fps": delivered_fps, "refused": None,
+            "frames_written": len(written["frames"]),
             "frame_rate_in_file": written["fps"], "duration_s_reported": as_written["duration_s"],
             "moving_fraction_slow_camera": as_written["moving_fraction"],
             "moving_fraction_at_asked_rate": honest["moving_fraction"]}
@@ -173,11 +178,15 @@ def main(argv=None):
         report["settings"][name] = r
         rec = "  ".join(f"{c} {r['recall'][c]:.0%}" for c in CLASSES)
         print(f"{name:50s} recall: {rec}   false feeding alerts/h {r['false_alerts_per_hour']['feeding_observed']:.0f}")
-    u = record_usb_with_slow_camera(delivered_fps=10)
-    report["usb_slow_camera"] = u
-    print(f"\nUSB camera asked for {u['asked_fps']} fps, delivered {u['delivered_fps']}: file says {u['frame_rate_in_file']} fps, "
-          f"duration {u['duration_s_reported']:.1f} s of {SECONDS}, moving_fraction {u['moving_fraction_slow_camera']:.4f} "
-          f"vs {u['moving_fraction_at_asked_rate']:.4f} at the asked rate")
+    report["usb_slow_camera"] = {}
+    for delivered in (10, 14.5):
+        u = record_usb_with_slow_camera(delivered_fps=delivered)
+        report["usb_slow_camera"][str(delivered)] = u
+        if u["refused"]:
+            print(f"USB camera asked for {u['asked_fps']} fps, delivered {delivered}: refused ({u['refused']})")
+        else:
+            print(f"USB camera asked for {u['asked_fps']} fps, delivered {delivered}: kept, file says "
+                  f"{u['frame_rate_in_file']} fps, duration {u['duration_s_reported']:.1f} s of {SECONDS}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"wrote {args.output}")

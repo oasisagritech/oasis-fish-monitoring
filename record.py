@@ -18,6 +18,11 @@ from pathlib import Path
 
 from monitor import measure, sha256_of
 
+# A webcam that cannot keep up (dim light lengthens its exposure) delivers fewer frames than
+# asked, but the MP4 is written at the asked rate: the clip then plays fast, reports a shorter
+# duration and reads more movement. A clip more than this share short is refused.
+MAX_FRAME_SHORTFALL = 0.05
+
 FIELDS = ["sha256", "group", "label", "utc_start", "file", "moving_fraction", "upper_half_activity",
           "frame_rate", "duration_s"]
 
@@ -41,7 +46,8 @@ def record_usb(path, args):
         camera.set(cv2.CAP_PROP_FPS, args.fps)
         writer = None
         frames = 0
-        end = time.monotonic() + args.seconds
+        start = time.monotonic()
+        end = start + args.seconds
         try:
             while time.monotonic() < end:
                 ok, frame = camera.read()
@@ -57,6 +63,12 @@ def record_usb(path, args):
                 writer.release()
         if frames < 2:
             raise OSError("USB camera returned fewer than two frames")
+        delivered = frames / max(1e-9, time.monotonic() - start)
+        if delivered < (1 - MAX_FRAME_SHORTFALL) * args.fps:
+            Path(path).unlink(missing_ok=True)
+            raise OSError(f"USB camera delivered {delivered:.1f} frames per second of the {args.fps} asked, "
+                          f"so the clip would be mislabelled; it was not kept. Add light, or set --fps "
+                          f"{int(delivered)} for every clip")
     finally:
         camera.release()
 
