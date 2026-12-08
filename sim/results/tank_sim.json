@@ -1,0 +1,50 @@
+{
+  "note": "Synthetic tank footage; not recordings.",
+  "settings": {
+    "same conditions every day": {
+      "recall": {
+        "feeding_observed": 1.0,
+        "routine_swimming": 1.0,
+        "startle_not_feeding": 1.0
+      },
+      "false_alerts_per_hour": {
+        "feeding_observed": 0.0,
+        "routine_swimming": 0.0,
+        "startle_not_feeding": 0.0
+      }
+    },
+    "aerator on some days (bubbles near the surface)": {
+      "recall": {
+        "feeding_observed": 0.5,
+        "routine_swimming": 0.5,
+        "startle_not_feeding": 0.5
+      },
+      "false_alerts_per_hour": {
+        "feeding_observed": 33.333333333333336,
+        "routine_swimming": 120.0,
+        "startle_not_feeding": 26.666666666666668
+      }
+    },
+    "daylight steps as clouds pass (1 in 15 frames)": {
+      "recall": {
+        "feeding_observed": 0.5555555555555556,
+        "routine_swimming": 0.16666666666666666,
+        "startle_not_feeding": 0.6111111111111112
+      },
+      "false_alerts_per_hour": {
+        "feeding_observed": 66.66666666666667,
+        "routine_swimming": 53.333333333333336,
+        "startle_not_feeding": 80.0
+      }
+    }
+  },
+  "usb_slow_camera": {
+    "asked_fps": 15,
+    "delivered_fps": 10,
+    "frames_written": 101,
+    "frame_rate_in_file": 15,
+    "duration_s_reported": 6.733333333333333,
+    "moving_fraction_slow_camera": 0.008848263888888888,
+    "moving_fraction_at_asked_rate": 0.007808188851603282
+  }
+}
