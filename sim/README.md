@@ -39,7 +39,10 @@ Recall per class, one day held out at a time:
    moved further between frames, so `moving_fraction` read 13% higher. `evaluate.py` refuses mixed
    frame rates, but it cannot see this one because the file says 15. A simple guard: in
    `record_usb`, compare the frames written with `seconds × fps` and fail (or log the true rate) if
-   it is more than a few percent short. Not changed here; it affects the kit on the website.
+   it is more than a few percent short. **Fixed:** `record_usb` now measures the rate the camera
+   delivered and refuses a clip more than 5% short, deleting it and saying what rate it got
+   ("Add light, or set --fps 10 for every clip"). The stand-in camera at 10 fps is now refused;
+   one at 14.5 fps is kept.
 
 ## Assumptions
 

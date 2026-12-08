@@ -28,8 +28,11 @@ def test_daylight_steps_cost_recall():
     assert sum(r.values()) / len(r) < 0.7
 
 
-def test_slow_usb_camera_is_logged_at_the_asked_rate():
+def test_a_slow_usb_camera_clip_is_refused_not_mislabelled():
     u = tank_sim.record_usb_with_slow_camera(delivered_fps=10)
-    assert u["frame_rate_in_file"] == 15 and u["frames_written"] in (100, 101)
-    assert u["duration_s_reported"] == pytest.approx(u["frames_written"] / 15)   # about 6.7 s, not the 10 s recorded
-    assert u["moving_fraction_slow_camera"] > 1.05 * u["moving_fraction_at_asked_rate"]
+    assert u["refused"] and "10.0 frames per second of the 15" in u["refused"]
+
+
+def test_a_camera_within_five_percent_is_kept():
+    u = tank_sim.record_usb_with_slow_camera(delivered_fps=14.5)
+    assert u["refused"] is None and u["frame_rate_in_file"] == 15

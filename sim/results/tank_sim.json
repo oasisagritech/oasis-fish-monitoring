@@ -39,12 +39,21 @@
     }
   },
   "usb_slow_camera": {
-    "asked_fps": 15,
-    "delivered_fps": 10,
-    "frames_written": 101,
-    "frame_rate_in_file": 15,
-    "duration_s_reported": 6.733333333333333,
-    "moving_fraction_slow_camera": 0.008848263888888888,
-    "moving_fraction_at_asked_rate": 0.007808188851603282
+    "10": {
+      "asked_fps": 15,
+      "delivered_fps": 10,
+      "refused": "USB camera delivered 10.0 frames per second of the 15 asked, so the clip would be mislabelled; it was not kept. Add light, or set --fps 10 for every clip",
+      "frames_written": 101
+    },
+    "14.5": {
+      "asked_fps": 15,
+      "delivered_fps": 14.5,
+      "refused": null,
+      "frames_written": 146,
+      "frame_rate_in_file": 15,
+      "duration_s_reported": 9.733333333333333,
+      "moving_fraction_slow_camera": 0.007851412835249042,
+      "moving_fraction_at_asked_rate": 0.007808188851603282
+    }
   }
 }
