@@ -39,3 +39,7 @@ Status: research prototype. The mount has not yet been print-tested on a real ta
 - Documentation (this README, SETUP.md, protocols): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
 
 Copyright (c) 2026 Hicham Haddad (Oasis Agritech).
+
+## 3D-printable parts
+
+OpenSCAD source and STL files are in [`hardware/`](hardware/). [Turn them in 3D](https://oasisagritech.org/designs/fish/). CAD only: not yet sliced, printed or fit-checked.
