@@ -2,7 +2,7 @@
 
 Two camera options:
   --camera pi   Raspberry Pi camera module through rpicam-vid (Raspberry Pi only).
-  --camera usb  Any USB webcam through OpenCV (Raspberry Pi, NVIDIA Jetson or a PC).
+  --camera usb  Any USB webcam through OpenCV (Raspberry Pi or a PC).
 
 Clips are saved as .mp4. Fill in the `label` column later for clips you
 actually observed; unlabeled rows are ignored by evaluate.py.
