@@ -58,6 +58,18 @@ class RecordTests(unittest.TestCase):
         self.assertTrue((self.out / rows[0]["file"]).exists())
         self.assertGreater(float(rows[0]["moving_fraction"]), float(rows[1]["moving_fraction"]))
 
+    def test_waits_while_clock_is_wrong(self):
+        answers = iter(["clock before 2026", None])
+        waits = []
+        with mock.patch("sys.stderr"):
+            code = record.main(["--site", "t", "--seconds", "5", "--every", "5", "--count", "1",
+                                "--out", str(self.out)], recorder=lambda p, a: write_video(p, 10),
+                               sleep=waits.append, clock=lambda: next(answers))
+        self.assertEqual(code, 0)
+        self.assertEqual(waits, [5])
+        with open(self.out / "t" / "features.csv", newline="") as stream:
+            self.assertEqual(len(list(csv.DictReader(stream))), 1)
+
     def test_pi_camera_command_writes_mp4(self):
         args = mock.Mock(seconds=30, fps=15, width=1280, height=720)
         with mock.patch("subprocess.run") as run:

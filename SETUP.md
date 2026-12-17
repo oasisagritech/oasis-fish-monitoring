@@ -19,6 +19,7 @@ Use a Raspberry Pi 5 (4 GB or 8 GB) with Raspberry Pi OS. Use the Raspberry Pi C
 - **Raspberry Pi 5 camera cable** (the cable in the camera box does not fit the Pi 5); a longer one, 300–500 mm, helps placement
 - Camera mount or small tripod, fixed so it cannot move
 - Splash-proof box for the device; keep it away from water
+- **Clock battery:** the official Raspberry Pi RTC battery (SC1163, about $5–8). It plugs into the BAT socket next to the USB-C power socket and keeps the Pi 5's built-in clock running through power cuts, so every clip keeps its true time. On a Raspberry Pi 4 use a DS3231 clock module instead (Adafruit 5188, about $14, plus a CR1220 coin cell); see `hardware/ASSEMBLY.md` for its four wires
 
 For first setup you also need a computer to write the SD card, and a keyboard, mouse and screen. The Pi 5 uses a **micro-HDMI** cable.
 
@@ -57,6 +58,23 @@ Now take two real clips, 30 seconds apart, as a check (use `--camera usb` for a 
 
 You should see two lines with a time, a file name and a `moving` value, and a new `recordings/farm1-tank1/features.csv`. Open one `.mp4` to check the picture.
 
+### Set and check the clock
+
+On a Raspberry Pi 5 with the RTC battery fitted, switch on battery charging once (the official battery is rechargeable; never do this with a non-rechargeable cell):
+
+```sh
+echo dtparam=rtc_bbat_vchg=3000000 | sudo tee -a /boot/firmware/config.txt
+```
+
+On a Raspberry Pi 4 with a DS3231 module:
+
+```sh
+echo dtoverlay=i2c-rtc,ds3231 | sudo tee -a /boot/firmware/config.txt
+sudo apt purge -y fake-hwclock
+```
+
+Reboot with the internet connected once so the clock is set, then run `.venv/bin/python clockcheck.py`. It prints the system time and the clock chip's time; compare them with a phone. `record.py` will not record while the clock reads a date before 2026, and prints why in `record.log`.
+
 ## 6. Record automatically
 
 Choose a short site name such as `farm1-tank1`. Run `crontab -e` (pick `nano` if asked), go to the bottom and add one line:
@@ -81,7 +99,33 @@ Useful options for `record.py`: `--every 300` records every 5 minutes, `--second
 
 The evaluator tests each day against the others and prints how many clips of each label it got right and how many false alerts it would raise per hour of watching. Add `--predictions predictions.csv` to also save what it predicted for each labeled clip. See the README for how to report results.
 
-## 8. Copy recordings off the device
+## 8. Pass or fail
+
+Run `.venv/bin/python targets.py recordings/farm1-tank1/features.csv` after a few days of recording, and add `--predictions predictions.csv` after step 7. Each line says PASS, FAIL or SKIP; the last line is the overall result. The limits for a first study are:
+
+| Check | Limit |
+| --- | --- |
+| Clips on schedule | at least 95 % of the clips the schedule should have made |
+| Clock | every clip dated after 1 January 2026 and in time order |
+| Frame rate | every clip within 5 % of the 15 frames per second asked |
+| Water temperature (website kit, which logs the probe) | at least 99 % of readings between 5 and 40 °C; 85.0 and −127 °C are probe faults |
+| Held-out days | at least 3 |
+| Feeding recall | at least 0.80 of `feeding_observed` clips found |
+| False alerts | at most 1 per monitored hour |
+
+These are limits set before any tank test, not results. A run that fails a recording check is fixed and repeated before its clips are labelled.
+
+## 9. Export the results
+
+To share a run in the common Oasis format (one CSV with site, batch, UTC time, kit version and DOI on every row), run:
+
+```sh
+.venv/bin/python oasis_export.py recordings/farm1-tank1/features.csv --out farm1-tank1-export.csv --site farm1 --entity tank1 --batch 2026-12 --origin measured --time-column utc_start
+```
+
+It only reads `features.csv` and never overwrites an existing export.
+
+## 10. Copy recordings off the device
 
 Copy the `recordings` folder to a USB drive or your computer regularly. Recording stops by itself when less than 2 GB of space is left, and writes that in `record.log`.
 
