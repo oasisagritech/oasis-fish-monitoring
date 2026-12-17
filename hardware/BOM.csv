@@ -10,6 +10,9 @@ Tank study kit,M1,microSD card 64 GB high endurance,Holds about 3 weeks of 30 s 
 Tank study kit,E1,Printed camera case and rim clamp,"camera-mount.scad: case, arm, clamp; PETG ≈ 120 g",1,4,8,Print in-house
 Tank study kit,E2,Screws,"Pi M2.5×6 ×4, camera M2×5 ×4, clamp M4×20 thumb screw + nut",1,3,5,Any hardware supplier
 Tank study kit,L1,850 nm IR illuminator (optional),"12 V, 6 LEDs or more, for night recordings with the NoIR camera",1,10,20,Any CCTV supplier
+Tank study kit,U5,DS3231 real-time clock (STEMMA QT),"Adafruit 5188; keeps UTC through power cuts and without internet; I²C 0x68",1,14,15,Adafruit / DigiKey
+Tank study kit,BT1,CR1220 3 V lithium coin cell,Backup cell for the DS3231,1,1,2,Adafruit 380 / DigiKey
+Tank study kit,W3,STEMMA QT to female header cable 150 mm,DS3231 to the Pi header (pins 17 3 5 9),1,1,2,Adafruit 4397
 Pond study kit,U1,Raspberry Pi 5 (4 GB),Faster decoding for 1080p clips,1,60,70,Raspberry Pi approved reseller
 Pond study kit,U2,Raspberry Pi Camera Module 3 Wide NoIR,"120° FOV, no IR-cut filter",1,35,40,Raspberry Pi approved reseller
 Pond study kit,U3,DS18B20 waterproof temperature probe,"Stainless, 3 m lead",1,6,12,DFRobot / local
@@ -20,3 +23,4 @@ Pond study kit,PS1,Raspberry Pi 27 W USB-C power supply,5.1 V 5 A,1,12,14,Raspbe
 Pond study kit,M1,microSD card 128 GB high endurance,Holds about 6 weeks of clips,1,18,25,SanDisk High Endurance
 Pond study kit,E1,IP66 junction box 150×110×70 mm with clear lid,Camera looks down through the lid; add a sunshade,1,12,25,Hammond / Fibox / local electrical supplier
 Pond study kit,E2,IP68 cable glands M16,Power and probe leads,2,1,3,Any electrical supplier
+Pond study kit,BT1,Raspberry Pi RTC battery,"SC1163: rechargeable Panasonic ML-2020 on the Pi 5 BAT connector; keeps the built-in clock running through power cuts",1,5,8,SparkFun 23590 / Raspberry Pi approved reseller

@@ -42,6 +42,7 @@ Keep `standoff` the same for every session; changing it changes the numbers.
 | 3V3 | 1 | DS18B20 red (VDD) and one leg of the 4.7 kΩ resistor |
 | GPIO 4 | 7 | DS18B20 yellow (DATA) and the other leg of the 4.7 kΩ resistor |
 | GND | 6 | DS18B20 black (GND) |
+| 3V3 / SDA / SCL / GND | 17 / 3 / 5 / 9 | DS3231 clock VIN / SDA / SCL / GND (tank kit; STEMMA QT cable red, blue, yellow, black). Fit the CR1220 cell first |
 | CSI camera port | – | Camera Module 3 NoIR, 15-pin ribbon, contacts facing the HDMI ports (Pi 4) |
 
 On a Pi 5 use the 22-to-15-pin camera cable in CAM0. An 850 nm IR illuminator lets the NoIR
