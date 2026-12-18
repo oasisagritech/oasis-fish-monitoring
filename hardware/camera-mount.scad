@@ -16,11 +16,27 @@ cam_holes = [21, 12.5];  // Camera Module 3, M2
 wall = 2.5;
 $fn = 40;
 
+// ---- revision 3 helpers ----
+// box with rounded vertical edges and a 0.6 mm chamfer on the bed edge (outer shells only)
+module rbox_ch(size, r, ch = 0.6) {
+  hull() for (x = [r, size[0] - r], y = [r, size[1] - r]) translate([x, y, 0]) {
+    cylinder(r1 = r - ch, r2 = r, h = ch);
+    translate([0, 0, ch]) cylinder(r = r, h = size[2] - ch);
+  }
+}
+module rr2d(w, d, r) { hull() for (x = [r, w - r], y = [r, d - r]) translate([x, y]) circle(r = r); }
+
 module case_body() {
   inner = [pi[0] + 6, pi[1] + 6, 30];
   difference() {
-    cube(inner + [2 * wall, 2 * wall, wall]);
-    translate([wall, wall, wall]) cube(inner + [0, 0, 1]);
+    union() {
+      difference() {
+        rbox_ch(inner + [2 * wall, 2 * wall, wall], wall);   // revision 3: rounded corners, bed chamfer
+        translate([wall, wall, wall]) cube(inner + [0, 0, 1]);
+      }
+      for (dx = [0, pi_holes[0]], dy = [0, pi_holes[1]])
+        translate([wall + 3 + 3.5 + dx, wall + 3 + 3.5 + dy, wall]) { cylinder(d = 6, h = 5); cylinder(d1 = 9, d2 = 6, h = 1.5); }
+    }
     // camera window on the front face (faces the glass)
     translate([inner[0] / 2 + wall, -1, wall + 16]) rotate([-90, 0, 0]) cylinder(d = 10, h = wall + 2);
     for (sx = [-1, 1], sy = [-1, 1])
@@ -30,38 +46,56 @@ module case_body() {
     translate([-1, wall + 30, wall + 4]) cube([wall + 2, 8, 6]);
     // arm socket on the top-back
     translate([inner[0] / 2 + wall - 6, inner[1] + wall - 12, -1]) cube([12, 12, 4]);
-    // ventilation
-    for (i = [0:5]) translate([20 + i * 9, inner[1] + wall - 1, wall + 12]) cube([4, wall + 2, 14]);
+    // ventilation (rounded slots, same openings)
+    for (i = [0:5]) translate([20 + i * 9, inner[1] + wall - 1, wall + 12]) rotate([-90, 0, 0]) translate([0, -14, 0])
+      linear_extrude(height = wall + 2) rr2d(4, 14, 1);
+    for (dx = [0, pi_holes[0]], dy = [0, pi_holes[1]])
+      translate([wall + 3 + 3.5 + dx, wall + 3 + 3.5 + dy, wall]) cylinder(d = 2.4, h = 6);
   }
-  for (dx = [0, pi_holes[0]], dy = [0, pi_holes[1]])
-    translate([wall + 3 + 3.5 + dx, wall + 3 + 3.5 + dy, wall]) difference() { cylinder(d = 6, h = 5); cylinder(d = 2.4, h = 6); }
 }
 
 module lid() {
   difference() {
-    cube([pi[0] + 6 + 2 * wall, pi[1] + 6 + 2 * wall, 2]);
+    hull() {   // revision 3: rounded corners to match the case, 0.4 mm bed chamfer
+      translate([0.4, 0.4, 0]) linear_extrude(height = 0.4) rr2d(pi[0] + 6 + 2 * wall - 0.8, pi[1] + 6 + 2 * wall - 0.8, wall - 0.4);
+      translate([0, 0, 0.4]) linear_extrude(height = 1.6) rr2d(pi[0] + 6 + 2 * wall, pi[1] + 6 + 2 * wall, wall);
+    }
     translate([(pi[0] + 6) / 2 + wall - 6, pi[1] + 6 + wall - 12, -1]) cube([12, 12, 4]);
   }
 }
 
 module arm() {
-  // square tube: vertical drop then horizontal standoff
-  difference() { cube([12, 12, drop]); translate([2, 2, -1]) cube([8, 8, drop + 2]); }
-  translate([0, 0, drop - 12]) difference() { cube([12, standoff, 12]); translate([2, -1, 2]) cube([8, standoff + 2, 8]); }
+  // square tube: vertical drop then horizontal standoff (revision 3: 1 mm rounded outer edges; flats still key in the square sockets)
+  difference() { linear_extrude(height = drop) rr2d(12, 12, 1); translate([2, 2, -1]) cube([8, 8, drop + 2]); }
+  difference() {
+    translate([0, 0, drop - 12]) rotate([-90, 0, 0]) translate([0, -12, 0]) linear_extrude(height = standoff) rr2d(12, 12, 1);
+    translate([2, 2, drop - 10]) cube([8, standoff, 8]);    // bore joins the drop tube (no sealed pocket at the elbow)
+    translate([2, 2, -1]) cube([8, 8, drop - 1]);
+  }
 }
 
 module clamp() {
   gap = glass_thickness + 4;
+  // revision 3: jaws taper from 30 mm at the bridge to 20 mm at the tip, rounded tips
+  module jaw_2d() {
+    hull() {
+      translate([0, 7]) square([30, 1]);
+      for (x = [10, 20]) translate([x, -34]) circle(r = 5);
+      translate([5, -40]) square([20, 0.01]);
+    }
+  }
   difference() {
     union() {
       cube([30, gap + 12, 8]);                 // top bridge over the rim
-      translate([0, 0, -40]) cube([30, 6, 48]); // outside jaw
-      translate([0, gap + 6, -40]) cube([30, 6, 48]); // inside jaw
-      translate([9, -12, 0]) cube([12, 12, 8]);  // socket for the arm
+      for (y = [0, gap + 6]) translate([0, y + 6, 0]) rotate([90, 0, 0]) linear_extrude(height = 6) jaw_2d();
+      translate([9, -12, 0]) linear_extrude(height = 8) rr2d(12, 12.01, 1);   // socket for the arm
     }
     translate([15, gap + 2, -25]) rotate([-90, 0, 0]) cylinder(d = 4.4, h = 20); // M4 thumb screw
     translate([15, gap + 9.5, -25]) rotate([-90, 0, 0]) cylinder(d = 8.1, h = 3.4, $fn = 6); // nut trap
     translate([11, -10, -1]) cube([8, 8, 10]);
+    // lightening window in the outer jaw, above the screw line (pointed top: no bridging)
+    translate([0, 7, 0]) rotate([90, 0, 0]) linear_extrude(height = 8)
+      hull() { for (x = [11.5, 18.5]) translate([x, -15]) circle(r = 2.5); translate([15, -4]) circle(r = 0.5); }
   }
 }
 
