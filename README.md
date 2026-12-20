@@ -8,6 +8,12 @@ Mount a fixed camera and keep the tank interior in frame. To record a single cli
 
 Use [3D-ZeF](https://vap.aau.dk/3d-zef/) and its [reference code](https://github.com/mapeAAU/3D-ZeF) to benchmark tracking before labeling farm footage. Zebrafish identity tracks support motion studies. Feeding and illness outcomes need separate evidence from your own setting. Link health investigations to independently recorded clinical assessments.
 
+## Oxygen, and a dawn study
+
+The camera does not measure water chemistry. In ponds, run it beside an [AmmoniaEye](https://github.com/oasisagritech/oasis-ammoniaeye) pod, which logs dissolved oxygen, pH, salinity and temperature and sounds an offline alarm when oxygen falls. Keep both devices on UTC time; their exports share the Oasis format and merge in [oasis-discovery](https://github.com/oasisagritech/oasis-discovery). The pond kit no longer lists its own oxygen probe, so only one oxygen design has to be validated.
+
+A second research question for ponds: fish that are short of oxygen gather and gasp at the surface. The extractor already measures activity in the upper half of the image (`upper_half_activity`). Record a 30-second clip every 10 minutes from 03:00 to 07:00 (night needs the optional 850 nm illuminator), and compare upper-half activity with the pod's oxygen log for the same minutes. The question is whether surface activity rises before the pod's low-oxygen alarm. Treat it as untested: aerator bubbles and changing dawn light also change the upper half, and the virtual run below shows both are the main risks for these features.
+
 ## Field dataset and first study
 
 A [virtual run of the first study](sim/README.md) on synthetic footage shows that aerator bubbles, changing daylight and a webcam that drops frames are the main risks for these features.
