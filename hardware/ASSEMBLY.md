@@ -14,7 +14,7 @@ Web page and live analyser: https://oasisagritech.org/products/fish/
 
 | Path | Contents |
 | --- | --- |
-| `BOM.csv` | **Tank study kit** (≈ $115–160) and **pond study kit** (≈ $450–650 with the optional dissolved-oxygen probe) |
+| `BOM.csv` | **Tank study kit** (≈ $115–160) and **pond study kit** (≈ $155–205; oxygen comes from an AmmoniaEye pod in the same pond) |
 | `hardware/camera-mount.scad` | Pi + camera case, lid, fixed-length arm and tank-rim clamp |
 | `software/monitor.py` | Feature extractor: one row per clip (`moving_fraction`, `upper_half_activity`) |
 | `software/evaluate.py` | Leave-one-session-out evaluation of a nearest-centroid classifier |
@@ -25,8 +25,12 @@ Web page and live analyser: https://oasisagritech.org/products/fish/
 ## Which kit does the job
 
 The measurement only needs a fixed, stable camera image, so the **tank study kit is the real
-research hardware** for indoor tanks, not a reduced version. Use the **pond study kit** outdoors;
-add the dissolved-oxygen probe if you can, because low oxygen also changes how fish move.
+research hardware** for indoor tanks, not a reduced version. Use the **pond study kit** outdoors.
+Low oxygen also changes how fish move, so run it beside an
+[AmmoniaEye](https://oasisagritech.org/products/ammoniaeye/) pod, which logs oxygen, pH, salinity and
+temperature and sounds the night oxygen alarm. Keep both on UTC time so their exports merge in
+[oasis-discovery](https://github.com/oasisagritech/oasis-discovery). The camera kit no longer has
+its own oxygen probe, so there is one oxygen design to validate, not two.
 
 ## 1. Print the mount
 
@@ -81,7 +85,8 @@ session across training and testing.
    at similar times of day.
 2. In `features.csv`, fill the `label` column from independent observation, for example
    `feeding_observed` or `routine`. Leave uncertain clips blank; they are skipped.
-3. Log water temperature, dissolved oxygen, lighting and pump changes. Glare, bubbles and camera
+3. Log water temperature, lighting and pump changes, and take dissolved oxygen from the AmmoniaEye
+   pod's log for the same times. Glare, bubbles and camera
    movement also change pixels.
 4. Have a second observer score a subset and report agreement.
 5. Evaluate, holding out each session in turn:
