@@ -113,21 +113,6 @@
      9.5
     ],
     [
-     48,
-     58.5,
-     1.25
-    ],
-    [
-     43,
-     53,
-     1.25
-    ],
-    [
-     53,
-     64,
-     1.25
-    ],
-    [
      22,
      65.75,
      21.5
@@ -141,6 +126,16 @@
      48,
      33,
      20
+    ],
+    [
+     83.5,
+     74.65,
+     15
+    ],
+    [
+     83.5,
+     74.65,
+     28
     ]
    ],
    "solid": [
@@ -178,10 +173,30 @@
      48,
      1.25,
      31
+    ],
+    [
+     48,
+     58.5,
+     1.25
+    ],
+    [
+     43,
+     53,
+     1.25
+    ],
+    [
+     53,
+     64,
+     1.25
+    ],
+    [
+     83.5,
+     74.65,
+     1.5
     ]
    ],
    "min_saving": 0,
-   "why": "thin-walled box (2.5 mm walls); camera window, slots, socket and standoffs are fixed, so only corners, vents and fillets change"
+   "why": "2026-12-22 fit fix: the arm socket moved outside the back wall, clear of the board"
   },
   {
    "name": "lid",
@@ -190,7 +205,23 @@
    },
    "stl": "stl/lid.stl",
    "print_axis": "z",
-   "open": [
+   "open": [],
+   "solid": [
+    [
+     20,
+     30,
+     1
+    ],
+    [
+     90,
+     10,
+     1
+    ],
+    [
+     48,
+     66,
+     1
+    ],
     [
      48,
      58.5,
@@ -207,25 +238,8 @@
      1
     ]
    ],
-   "solid": [
-    [
-     20,
-     30,
-     1
-    ],
-    [
-     90,
-     10,
-     1
-    ],
-    [
-     48,
-     66,
-     1
-    ]
-   ],
    "min_saving": 0,
-   "why": "2 mm flat lid that must match the case outline; only corners and the bed edge are softened"
+   "why": "2026-12-22 fit fix: the arm socket moved outside the back wall, clear of the board"
   },
   {
    "name": "arm",
@@ -343,6 +357,21 @@
      15,
      10,
      -1
+    ],
+    [
+     15,
+     -10,
+     8.5
+    ],
+    [
+     15,
+     -18,
+     8.5
+    ],
+    [
+     15,
+     -11,
+     16
     ]
    ],
    "solid": [
@@ -362,7 +391,7 @@
      -35
     ],
     [
-     10,
+     7.5,
      -6,
      4
     ],
@@ -386,7 +415,9 @@
      23,
      4
     ]
-   ]
+   ],
+   "min_saving": 0,
+   "why": "2026-12-22 fit fix: socket for the 12 mm arm (was an 8 mm hole)"
   }
  ]
 }

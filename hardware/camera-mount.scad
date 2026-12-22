@@ -34,6 +34,8 @@ module case_body() {
         rbox_ch(inner + [2 * wall, 2 * wall, wall], wall);   // revision 3: rounded corners, bed chamfer
         translate([wall, wall, wall]) cube(inner + [0, 0, 1]);
       }
+      // arm socket outside the back wall, clear of the board and the vents
+      translate([75, inner[1] + 2 * wall - 0.5, 0]) linear_extrude(height = 30) rr2d(17, 16.5, 1.5);
       for (dx = [0, pi_holes[0]], dy = [0, pi_holes[1]])
         translate([wall + 3 + 3.5 + dx, wall + 3 + 3.5 + dy, wall]) { cylinder(d = 6, h = 5); cylinder(d1 = 9, d2 = 6, h = 1.5); }
     }
@@ -44,8 +46,9 @@ module case_body() {
     // USB-C and probe lead slot on the side
     translate([-1, wall + 8, wall + 4]) cube([wall + 2, 14, 8]);
     translate([-1, wall + 30, wall + 4]) cube([wall + 2, 8, 6]);
-    // arm socket on the top-back
-    translate([inner[0] / 2 + wall - 6, inner[1] + wall - 12, -1]) cube([12, 12, 4]);
+    // arm socket bore (12.3 mm square, 27 mm deep) and M3 pinch screw
+    translate([77.35, inner[1] + 2 * wall + 1.5, 3]) cube([12.3, 12.3, 30]);
+    translate([83.5, inner[1] + 2 * wall + 12, 22]) rotate([-90, 0, 0]) cylinder(d = 2.6, h = 6);
     // ventilation (rounded slots, same openings)
     for (i = [0:5]) translate([20 + i * 9, inner[1] + wall - 1, wall + 12]) rotate([-90, 0, 0]) translate([0, -14, 0])
       linear_extrude(height = wall + 2) rr2d(4, 14, 1);
@@ -60,7 +63,6 @@ module lid() {
       translate([0.4, 0.4, 0]) linear_extrude(height = 0.4) rr2d(pi[0] + 6 + 2 * wall - 0.8, pi[1] + 6 + 2 * wall - 0.8, wall - 0.4);
       translate([0, 0, 0.4]) linear_extrude(height = 1.6) rr2d(pi[0] + 6 + 2 * wall, pi[1] + 6 + 2 * wall, wall);
     }
-    translate([(pi[0] + 6) / 2 + wall - 6, pi[1] + 6 + wall - 12, -1]) cube([12, 12, 4]);
   }
 }
 
@@ -88,11 +90,12 @@ module clamp() {
     union() {
       cube([30, gap + 12, 8]);                 // top bridge over the rim
       for (y = [0, gap + 6]) translate([0, y + 6, 0]) rotate([90, 0, 0]) linear_extrude(height = 6) jaw_2d();
-      translate([9, -12, 0]) linear_extrude(height = 8) rr2d(12, 12.01, 1);   // socket for the arm
+      translate([6.5, -20, 0]) linear_extrude(height = 17) rr2d(17, 20.01, 1);   // socket for the end of the arm
     }
     translate([15, gap + 2, -25]) rotate([-90, 0, 0]) cylinder(d = 4.4, h = 20); // M4 thumb screw
     translate([15, gap + 9.5, -25]) rotate([-90, 0, 0]) cylinder(d = 8.1, h = 3.4, $fn = 6); // nut trap
-    translate([11, -10, -1]) cube([8, 8, 10]);
+    translate([8.85, -21, 2.35]) cube([12.3, 19, 12.3]);                        // 12 mm arm, 18 mm engagement
+    translate([15, -11, 12]) cylinder(d = 2.6, h = 8);                           // M3 pinch screw
     // lightening window in the outer jaw, above the screw line (pointed top: no bridging)
     translate([0, 7, 0]) rotate([90, 0, 0]) linear_extrude(height = 8)
       hull() { for (x = [11.5, 18.5]) translate([x, -15]) circle(r = 2.5); translate([15, -4]) circle(r = 0.5); }
