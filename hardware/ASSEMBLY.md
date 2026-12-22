@@ -35,8 +35,10 @@ its own oxygen probe, so there is one oxygen design to validate, not two.
 ## 1. Print the mount
 
 Open `hardware/camera-mount.scad` in [OpenSCAD](https://openscad.org). Set `glass_thickness` to
-your tank wall and `standoff` to the camera-to-glass distance (300 mm covers about 1 m of tank
-width with Camera Module 3). Export `case`, `lid`, `arm` and `clamp` to STL and print in PETG.
+your tank wall. `standoff` is the length of the horizontal arm; with the default 300 mm the camera
+sits about 230 mm from the glass. Calculated from the maker's 66° horizontal field of view, a standard
+Camera Module 3 then sees roughly 300 mm of width at the glass (more further into the water), so
+check the framing on your tank. Export `case`, `lid`, `arm` and `clamp` to STL and print in PETG.
 Keep `standoff` the same for every session; changing it changes the numbers.
 
 ## 2. Wire it
