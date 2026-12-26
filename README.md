@@ -44,6 +44,12 @@ The physical design is open source hardware. Everything needed to build, modify 
 
 Status: research prototype. The mount has not yet been print-tested on a real tank, and no field study has been run.
 
+## Cite
+
+Haddad H. (2026). Fish activity monitor v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847297
+
+This DOI always resolves to the latest archived version.
+
 ## License
 
 - Software (`monitor.py`, `evaluate.py`, `record.py`, tests): MIT, see [LICENSE](LICENSE).

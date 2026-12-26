@@ -1,5 +1,5 @@
 variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
-Tank study kit,U1,Raspberry Pi 4 Model B (2 GB),"Runs capture and feature extraction; a Pi 5 also works",1,45,55,Raspberry Pi approved reseller
+Tank study kit,U1,Raspberry Pi 4 Model B (2 GB),"Runs capture and feature extraction; a Pi 5 also works",1,67.5,75,Raspberry Pi approved reseller
 Tank study kit,U2,Raspberry Pi Camera Module 3 NoIR,"12 MP IMX708, no IR-cut filter so 850 nm lighting works at night",1,25,30,Raspberry Pi approved reseller
 Tank study kit,U3,DS18B20 waterproof temperature probe,"Stainless sheath, 1 m lead, ±0.5 °C, 1-Wire",1,4,10,Adafruit 381 / DFRobot / local
 Tank study kit,R1,4.7 kΩ resistor,1-Wire pull-up between DATA and 3V3,1,0.1,0.2,Any electronics supplier
@@ -13,7 +13,7 @@ Tank study kit,L1,850 nm IR illuminator (optional),"12 V, 6 LEDs or more, for ni
 Tank study kit,U5,DS3231 real-time clock (STEMMA QT),"Adafruit 5188; keeps UTC through power cuts and without internet; I²C 0x68",1,14,15,Adafruit / DigiKey
 Tank study kit,BT1,CR1220 3 V lithium coin cell,Backup cell for the DS3231,1,1,2,Adafruit 380 / DigiKey
 Tank study kit,W3,STEMMA QT to female header cable 150 mm,DS3231 to the Pi header (pins 17 3 5 9),1,1,2,Adafruit 4397
-Pond study kit,U1,Raspberry Pi 5 (4 GB),Faster decoding for 1080p clips,1,60,70,Raspberry Pi approved reseller
+Pond study kit,U1,Raspberry Pi 5 (4 GB),Faster decoding for 1080p clips,1,110,120,Raspberry Pi approved reseller
 Pond study kit,U2,Raspberry Pi Camera Module 3 Wide NoIR,"120° FOV, no IR-cut filter",1,35,40,Raspberry Pi approved reseller
 Pond study kit,U3,DS18B20 waterproof temperature probe,"Stainless, 3 m lead",1,6,12,DFRobot / local
 Pond study kit,R1,4.7 kΩ resistor,1-Wire pull-up,1,0.1,0.2,Any electronics supplier
