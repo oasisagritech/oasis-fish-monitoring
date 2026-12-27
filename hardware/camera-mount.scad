@@ -4,6 +4,7 @@
 // Holds a Raspberry Pi 4 and Camera Module 3 at a fixed distance from the tank glass,
 // clamped to the tank rim so framing is identical in every session.
 // Parts: "case" (Pi + camera box), "lid", "arm", "clamp", "all".
+// For beds under 300 mm print "arm_a" and "arm_b" instead of "arm": a spigot joins them.
 // Print in PETG, 0.2 mm, 4 walls, 30 % infill.
 
 // ---------- material profile: https://oasisagritech.org/designs/print-guide/ ----------
@@ -20,6 +21,8 @@ part = "all";
 glass_thickness = 10;    // tank wall; the clamp fits glass_thickness ± 2 mm with the thumb screw
 standoff = 300;          // camera-to-glass distance (arm length). Keep it fixed for every session.
 drop = 150;              // camera height below the rim
+arm_split = 150;         // where "arm" is cut into "arm_a" (with the elbow) and "arm_b"
+spigot = 30;             // length of the joint inside arm_a
 pi = [85, 56];           // Raspberry Pi 4 board
 pi_holes = [58, 49];
 cam_holes = [21, 12.5];  // Camera Module 3, M2
@@ -86,6 +89,21 @@ module arm() {
   }
 }
 
+// The arm in two pieces. arm_b carries a square spigot that slides into the bore of arm_a;
+// an M3 screw through the top of arm_a pinches it, like the other joints.
+module arm_a() {
+  difference() {
+    intersection() { arm(); translate([-1, -1, -1]) cube([14, arm_split + 1, drop + 2]); }
+    translate([6, arm_split - spigot / 2, drop - 3]) cylinder(d = 2.6, h = 4);
+  }
+}
+module arm_b() {
+  side = 8 - 0.3 - 2 * mat_fit;   // sliding fit in the 8 mm bore
+  intersection() { arm(); translate([-1, arm_split, drop - 13]) cube([14, standoff, 14]); }
+  translate([6 - side / 2, arm_split - spigot, drop - 6 - side / 2]) cube([side, spigot + 0.1, side]);
+  translate([1.9, arm_split, drop - 10.1]) cube([8.2, spigot, 8.2]);   // fills the bore behind the spigot
+}
+
 module clamp() {
   gap = glass_thickness + 4;
   // revision 3: jaws taper from 30 mm at the bridge to 20 mm at the tip, rounded tips
@@ -115,6 +133,8 @@ module clamp() {
 mat_scale() if (part == "case") case_body();
 else if (part == "lid") lid();
 else if (part == "arm") arm();
+else if (part == "arm_a") arm_a();
+else if (part == "arm_b") arm_b();
 else if (part == "clamp") clamp();
 else {
   color("#d9d2c3") case_body();

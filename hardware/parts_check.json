@@ -316,6 +316,114 @@
    "why": "hollow 12 mm square tube with 2 mm walls that keys into square sockets; only the outer edges are rounded and the elbow bore is joined"
   },
   {
+   "name": "arm_a",
+   "define": {
+    "part": "arm_a"
+   },
+   "stl": "stl/arm_a.stl",
+   "print_axis": "x",
+   "open": [
+    [
+     6,
+     6,
+     75
+    ],
+    [
+     6,
+     100,
+     144
+    ],
+    [
+     6,
+     135,
+     144
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     6,
+     75
+    ],
+    [
+     6,
+     100,
+     139
+    ],
+    [
+     6,
+     100,
+     149
+    ],
+    [
+     1,
+     100,
+     144
+    ],
+    [
+     11,
+     100,
+     144
+    ]
+   ],
+   "min_saving": 0,
+   "why": "2026-12-27: the 300 mm arm printed as two pieces for beds under 300 mm"
+  },
+  {
+   "name": "arm_b",
+   "define": {
+    "part": "arm_b"
+   },
+   "stl": "stl/arm_b.stl",
+   "print_axis": "x",
+   "open": [
+    [
+     6,
+     200,
+     144
+    ],
+    [
+     6,
+     299,
+     144
+    ]
+   ],
+   "solid": [
+    [
+     6,
+     130,
+     144
+    ],
+    [
+     6,
+     165,
+     144
+    ],
+    [
+     1,
+     250,
+     144
+    ],
+    [
+     11,
+     250,
+     144
+    ],
+    [
+     6,
+     250,
+     149
+    ],
+    [
+     6,
+     250,
+     139
+    ]
+   ],
+   "min_saving": 0,
+   "why": "2026-12-27: the 300 mm arm printed as two pieces for beds under 300 mm"
+  },
+  {
    "name": "clamp",
    "define": {
     "part": "clamp"

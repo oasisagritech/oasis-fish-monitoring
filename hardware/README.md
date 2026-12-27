@@ -1,6 +1,6 @@
 # Fish activity monitor: 3D-printable parts
 
-Camera and computer case, tank-rim clamp and arm. The arm is 300 mm long: place it diagonally on the bed or use aluminium tube.
+Camera and computer case, tank-rim clamp and arm. The arm is 300 mm long. On a bed under 300 mm print it in two pieces, `arm_a` and `arm_b` (or use aluminium tube).
 
 **Status:** CAD available: drafted in OpenSCAD and rendered to STL. Not sliced, printed or fit-checked.
 
@@ -11,10 +11,14 @@ Source: `camera-mount.scad` (OpenSCAD 2021.01 or later). Board and sensor sizes 
 | `stl/case.stl` | 96 × 83 × 32.5 | 38.4 | 42.7 | see fix note |
 | `stl/lid.stl` | 96 × 67 × 2 | 12.6 | 12.8 | see fix note |
 | `stl/arm.stl` | 12 × 300 × 150 | 35.3 | 34.8 | 1% |
+| `stl/arm_a.stl` (two-piece arm, elbow end) | 12 × 150 × 150 | new | 22.9 | |
+| `stl/arm_b.stl` (two-piece arm, far end) | 12 × 180 × 12 | new | 15.6 | |
 | `stl/clamp.stl` | 30 × 46 × 57 | 21.1 | 20.1 | see fix note |
 | **All** | | 107.4 | 110.4 | see fix note |
 
 **Revision 3 (2026-12-18):** the clamp jaws taper from 30 mm at the bridge to 20 mm at the tip with rounded tips, and the outer jaw has a pointed window above the thumb-screw line. The case and lid get rounded corners and a bed chamfer, the case has rounded vent slots and filleted Pi standoffs, and the arm tube has 1 mm rounded outer edges (the flats still key in the square sockets) and its bore now runs through the elbow (before, a sealed 8 mm pocket sat there). The case, lid and arm are already thin-walled, so they save little. Every hole, the camera window, slots, sockets, standoffs, the glass gap and the thumb-screw and nut trap are unchanged (checked by `parts_check.json` with `tools/parts_check/parts_check.py` from the website repo). The arm prints best on its side (print axis x). Volumes are solid volumes; actual filament depends on infill.
+
+**Two-piece arm (2026-12-27):** print `arm_a` and `arm_b` in place of `arm`. Lay both on their side. The square spigot on `arm_b` (7.7 mm, 30 mm long) slides into `arm_a`; drive an M3 screw into the hole on top of `arm_a` to pinch it. The joined arm has the same 300 mm length. Checked in CAD only, not printed.
 
 ## Printing
 
