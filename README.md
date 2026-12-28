@@ -50,6 +50,10 @@ Haddad H. (2026). Fish activity monitor v0.1.0 [Software]. Oasis Agritech. https
 
 This DOI always resolves to the latest archived version.
 
+## Use of AI
+
+Much of this repository (code, designs and documentation) was produced with generative AI tools, including Anthropic's Claude, OpenAI Codex and Google Gemini, under the direction of the author. Check anything here before you rely on it. See [AI-USE.md](.github/AI-USE.md) and [how generative AI was used](https://oasisagritech.org/pricing/#ai).
+
 ## License
 
 - Software (`monitor.py`, `evaluate.py`, `record.py`, tests): MIT, see [LICENSE](LICENSE).
@@ -59,6 +63,8 @@ This DOI always resolves to the latest archived version.
 Copyright (c) 2026 Hicham Haddad (Oasis Agritech).
 
 The OSHW certification mark in `assets/` belongs to OSHWA and is used under its certification licence. It is not covered by the licences above.
+
+The [`LICENSES/`](LICENSES/) folder and [`REUSE.toml`](REUSE.toml) record which licence covers each file, in the machine-readable [REUSE](https://reuse.software/) format. Security problems: see [SECURITY.md](.github/SECURITY.md). Contributions: see [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## 3D-printable parts
 
