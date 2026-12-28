@@ -1,0 +1,96 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "Fish activity monitor"
+repo = "https://github.com/oasisagritech/oasis-fish-monitoring"
+version = "0.1.0"
+release = "https://doi.org/10.5281/zenodo.24847297"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "A fixed camera and a water temperature probe on a Raspberry Pi beside a fish tank or pond. It records short clips on a schedule and measures frame-to-frame activity in the whole image and its upper half, to test whether feeding bouts can be told apart from routine swimming. Research prototype: not field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+attestation = "https://certification.oshwa.org/ca000082.html"
+publication = "https://doi.org/10.5281/zenodo.24847297"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+bom = "hardware/BOM.csv"
+manufacturing-instructions = "hardware/ASSEMBLY.md"
+user-manual = "SETUP.md"
+source = ["hardware/camera-mount.scad"]
+
+[[image]]
+location = "hardware/preview.png"
+depicts = "Rendered preview of the printable camera case, arm and tank-rim clamp"
+
+[[part]]
+name = "Camera and computer case"
+tsdc = "3DP"
+source = "hardware/camera-mount.scad"
+export = ["hardware/stl/case.stl"]
+[part.outer-dimensions]
+width = 96
+depth = 83
+height = 32.5
+
+[[part]]
+name = "Case lid"
+tsdc = "3DP"
+source = "hardware/camera-mount.scad"
+export = ["hardware/stl/lid.stl"]
+[part.outer-dimensions]
+width = 96
+depth = 67
+height = 2
+
+[[part]]
+name = "Arm (one piece)"
+tsdc = "3DP"
+source = "hardware/camera-mount.scad"
+export = ["hardware/stl/arm.stl"]
+[part.outer-dimensions]
+width = 12
+depth = 300
+height = 150
+
+[[part]]
+name = "Arm, two-piece version, elbow end"
+tsdc = "3DP"
+source = "hardware/camera-mount.scad"
+export = ["hardware/stl/arm_a.stl"]
+[part.outer-dimensions]
+width = 12
+depth = 150
+height = 150
+
+[[part]]
+name = "Arm, two-piece version, far end"
+tsdc = "3DP"
+source = "hardware/camera-mount.scad"
+export = ["hardware/stl/arm_b.stl"]
+[part.outer-dimensions]
+width = 12
+depth = 180
+height = 12
+
+[[part]]
+name = "Tank-rim clamp"
+tsdc = "3DP"
+source = "hardware/camera-mount.scad"
+export = ["hardware/stl/clamp.stl"]
+[part.outer-dimensions]
+width = 30
+depth = 46
+height = 57
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24847297"
+installation-guide = "SETUP.md"
