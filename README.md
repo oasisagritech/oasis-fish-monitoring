@@ -42,6 +42,8 @@ The physical design is open source hardware. Everything needed to build, modify 
 - `hardware/BOM.csv`: parts list for the tank kit and the pond kit, with part numbers, specifications, quantities and USD price ranges.
 - `hardware/ASSEMBLY.md`: wiring table (Pi pins, DS18B20 probe with a 4.7 kΩ pull-up, camera cable), printing and mounting. [SETUP.md](SETUP.md) covers the software side. The kit page at https://oasisagritech.org/products/fish/ carries the same files.
 
+[`okh.toml`](okh.toml) lists the same files in the machine-readable Open Know-How format, so that open hardware search engines and reviewers (for example under DIN SPEC 3105) can find them.
+
 Status: research prototype. The mount has not yet been print-tested on a real tank, and no field study has been run.
 
 ## Cite
