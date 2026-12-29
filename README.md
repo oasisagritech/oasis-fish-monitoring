@@ -4,6 +4,8 @@
 
 Version 0.1 is [OSHWA-certified open source hardware](https://certification.oshwa.org/ca000082.html), ID CA000082. See [Open hardware](#open-hardware) for what that covers.
 
+**Prototype (TRL 2)**. This is the stage shown on [oasisagritech.org](https://oasisagritech.org/products/fish/).
+
 **First question** Can fixed-camera activity distinguish observed feeding bouts from routine swimming in this tank? Record matched pre-feed, active feeding and post-feed windows plus nonfeeding activity at similar times. Log water temperature, dissolved oxygen, lighting and pump changes. Species, stocking density and time of day may change schooling patterns.
 
 **New to this?** [SETUP.md](SETUP.md) is a step-by-step guide with a parts list for a Raspberry Pi 5, ending with automatic recording. `python record.py --site farm1-tank1 --camera pi` (or `--camera usb` for a webcam) records a 30-second clip every 10 minutes and appends its features to `recordings/farm1-tank1/features.csv`, grouped by site and UTC day.
@@ -36,6 +38,8 @@ Run `pip install pytest` and then `python -m pytest`. GitHub Actions runs the sa
 
 Version 0.1 of this design was certified by the Open Source Hardware Association (OSHWA) on 11 December 2026, with the ID [CA000082](https://certification.oshwa.org/ca000082.html). The certification covers version 0.1 only; a later version would need its own certification and ID. It is about openness, meaning that the files below let anyone study, build, change and sell the design. It says nothing about how well the monitor works.
 
+**Certified files.** The certificate covers the design files as they were in this repository on 11 December 2026, at [commit 76738fe](https://github.com/oasisagritech/oasis-fish-monitoring/tree/76738fe8a8a8b1bc082c263f7ac4082d34636c47). The v0.1.0 release archive does not contain them. Later changes, on the main branch and in later releases, are not covered by the certificate.
+
 The physical design is open source hardware. Everything needed to build, modify and distribute it is in this repository:
 
 - `hardware/camera-mount.scad`: editable OpenSCAD source for the printable camera case, arm and tank-rim clamp (print in PETG, 0.2 mm, 4 walls, 30 % infill).
@@ -48,7 +52,7 @@ Status: research prototype. The mount has not yet been print-tested on a real ta
 
 ## Cite
 
-Haddad H. (2026). Fish activity monitor v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847297
+Haddad H. (2026). Fish activity monitor v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847297
 
 This DOI always resolves to the latest archived version.
 
